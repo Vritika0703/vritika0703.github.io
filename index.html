@@ -196,6 +196,35 @@
   .copy-note.show { opacity: 1; }
   footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
 
+
+  /* command palette */
+  .kbd-hint { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line);
+              background: var(--surface); color: var(--muted); font: 500 13px Inter, sans-serif; cursor: pointer; transition: border-color .2s, color .2s; }
+  .kbd-hint:hover { border-color: var(--accent); color: var(--text); }
+  .kbd-hint kbd, .cmdk kbd { font: 600 11px Inter, sans-serif; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); }
+  @media (max-width: 760px) { .kbd-hint .label, .kbd-hint kbd { display: none; } .kbd-hint { width: 36px; padding: 0; justify-content: center; } }
+  .cmdk-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(10,10,12,.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+                   display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
+  .cmdk-backdrop.open { display: flex; animation: fadeIn .15s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .cmdk { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+          overflow: hidden; animation: pop .18s ease; }
+  @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .cmdk-input { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .cmdk-input svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+  .cmdk-input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font: 16px Inter, sans-serif; }
+  .cmdk-list { max-height: 52vh; overflow-y: auto; padding: 8px; margin: 0; list-style: none; }
+  .cmdk-group { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 10px 6px; }
+  .cmdk-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; cursor: pointer; font-size: 15px; color: var(--text); }
+  .cmdk-item .ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); font-size: 14px; flex-shrink: 0; }
+  .cmdk-item .hint { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .cmdk-item.active { background: var(--accent-soft); }
+  .cmdk-item.active .ico { background: var(--accent); color: #fff; }
+  .cmdk-empty { padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  .cmdk-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .cmdk-foot span { display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 600px) { .cmdk-foot { display: none; } }
+
   /* reveal */
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
@@ -225,6 +254,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
+      <button class="kbd-hint" id="cmdkBtn" aria-label="Open quick search (Command K)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="label">Search</span><kbd id="cmdkKey">⌘K</kbd></button>
       <a class="nav-resume" href="Vritika_Srivastava_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Resume</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
@@ -579,6 +609,86 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+
+<div class="cmdk-backdrop" id="cmdk" aria-hidden="true">
+  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="cmdk-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Search projects, jump to a section, get my resume…" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script>
+(function () {
+  var email = 'vs3518@nyu.edu';
+  function go(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function openProject(name) {
+    var all = document.querySelector('.chip[data-filter="all"]'); if (all) all.click();
+    var card = Array.prototype.find.call(document.querySelectorAll('.card'), function (c) { return c.querySelector('h3').textContent.trim() === name; });
+    if (!card) return;
+    card.classList.add('in');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!card.classList.contains('open')) { var m = card.querySelector('.more'); if (m) m.click(); }
+    card.style.boxShadow = '0 0 0 2px var(--accent)'; setTimeout(function () { card.style.boxShadow = ''; }, 1600);
+  }
+  function open(url) { window.open(url, '_blank', 'noopener'); }
+  var items = [
+    { g: 'Quick actions', ico: '📄', t: 'Download resume', k: 'cv pdf', run: function () { open('Vritika_Srivastava_Resume.pdf'); } },
+    { g: 'Quick actions', ico: '✉️', t: 'Copy my email', hint: email, k: 'contact mail', run: function () { if (navigator.clipboard) navigator.clipboard.writeText(email); else location.href = 'mailto:' + email; } },
+    { g: 'Quick actions', ico: '🐙', t: 'Open GitHub', k: 'code repos', run: function () { open('https://github.com/Vritika0703'); } },
+    { g: 'Quick actions', ico: '💼', t: 'Open LinkedIn', k: 'profile', run: function () { open('https://www.linkedin.com/in/vritika-srivastava-05a64924a/'); } },
+    { g: 'Quick actions', ico: '🌓', t: 'Toggle light / dark mode', k: 'theme', run: function () { document.getElementById('themeBtn').click(); } },
+    { g: 'Projects', ico: '🌆', t: 'CityPulse', hint: 'AI agents · NYC 311', k: 'rag agents map dashboard', run: function () { openProject('CityPulse'); } },
+    { g: 'Projects', ico: '🍜', t: 'Nomz', hint: 'Restaurant data platform', k: 'etl django postgres food', run: function () { openProject('Nomz'); } },
+    { g: 'Projects', ico: '🏈', t: 'Pocket Myth', hint: 'NFL tracking data', k: 'football sports analysis', run: function () { openProject('Pocket Myth'); } },
+    { g: 'Projects', ico: '🧠', t: 'ThinklyticsAI', hint: 'Reliable LLM assistant', k: 'llm gemini guardrails', run: function () { openProject('ThinklyticsAI'); } },
+    { g: 'Projects', ico: '🤖', t: 'IngestaBot', hint: 'Serverless AWS pipeline', k: 'aws chatbot lex yelp', run: function () { openProject('IngestaBot'); } },
+    { g: 'Projects', ico: '📸', t: 'Vision Vault', hint: 'AI photo search', k: 'aws rekognition terraform', run: function () { openProject('Vision Vault'); } },
+    { g: 'Live demos', ico: '↗', t: 'CityPulse live demo', k: 'demo', run: function () { open('https://city-pulse-henna.vercel.app'); } },
+    { g: 'Live demos', ico: '↗', t: 'Nomz live demo', k: 'demo', run: function () { open('https://nomz-app-2e9u.onrender.com'); } },
+    { g: 'Live demos', ico: '↗', t: 'Pocket Myth live demo', k: 'demo', run: function () { open('https://noobacker.github.io/receiver-fit/'); } },
+    { g: 'Jump to', ico: '#', t: 'About', run: function () { go('#about'); } },
+    { g: 'Jump to', ico: '#', t: 'Experience', k: 'work jobs nyu neptune', run: function () { go('#experience'); } },
+    { g: 'Jump to', ico: '#', t: 'Skills', k: 'tools stack', run: function () { go('#skills'); } },
+    { g: 'Jump to', ico: '#', t: 'Contact', run: function () { go('#contact'); } }
+  ];
+  var root = document.getElementById('cmdk'), input = document.getElementById('cmdkInput'), list = document.getElementById('cmdkList');
+  var shown = [], active = 0, lastFocus = null;
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || '')) document.getElementById('cmdkKey').textContent = 'Ctrl K';
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    shown = items.filter(function (it) { return !q || (it.t + ' ' + (it.hint || '') + ' ' + (it.k || '') + ' ' + it.g).toLowerCase().indexOf(q) > -1; });
+    if (active >= shown.length) active = 0;
+    if (!shown.length) { list.innerHTML = '<li class="cmdk-empty">No results for “' + input.value.replace(/[<>&]/g, '') + '”</li>'; return; }
+    var html = '', g = '';
+    shown.forEach(function (it, i) {
+      if (it.g !== g) { g = it.g; html += '<li class="cmdk-group" role="presentation">' + g + '</li>'; }
+      html += '<li class="cmdk-item' + (i === active ? ' active' : '') + '" role="option" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="ico">' + it.ico + '</span><span>' + it.t + '</span>' + (it.hint ? '<span class="hint">' + it.hint + '</span>' : '') + '</li>';
+    });
+    list.innerHTML = html;
+    var a = list.querySelector('.cmdk-item.active'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  function openPalette() { lastFocus = document.activeElement; root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); input.value = ''; active = 0; render(); setTimeout(function () { input.focus(); }, 10); }
+  function closePalette() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function runActive() { var it = shown[active]; if (!it) return; closePalette(); setTimeout(it.run, 60); }
+  document.getElementById('cmdkBtn').addEventListener('click', openPalette);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); root.classList.contains('open') ? closePalette() : openPalette(); return; }
+    if (!root.classList.contains('open')) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openPalette(); } return; }
+    if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % shown.length; render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + shown.length) % shown.length; render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
+  });
+  input.addEventListener('input', function () { active = 0; render(); });
+  list.addEventListener('mousemove', function (e) { var li = e.target.closest('.cmdk-item'); if (li && +li.dataset.i !== active) { active = +li.dataset.i; render(); } });
+  list.addEventListener('click', function (e) { var li = e.target.closest('.cmdk-item'); if (li) { active = +li.dataset.i; runActive(); } });
+  root.addEventListener('click', function (e) { if (e.target === root) closePalette(); });
 })();
 </script>
 </body>
