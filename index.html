@@ -68,15 +68,25 @@
   @media (max-width: 420px) { nav ul li:first-child { display: none; } nav ul { gap: 0; } }
 
   /* hero */
-  header.hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  header.hero { position: relative; padding: 96px 0 72px; }
+  /* site-wide background: dotted grid + soft color glows, fixed behind every section */
+  .page-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .page-bg .grid { position: absolute; inset: 0;
              background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px;
-             mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-             -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; z-index: -1; pointer-events: none;
-          animation: float 14s ease-in-out infinite; }
-  .blob.b1 { width: 320px; height: 320px; background: var(--accent); top: -60px; right: -40px; }
-  .blob.b2 { width: 260px; height: 260px; background: var(--accent-2); bottom: -80px; left: -60px; animation-delay: -7s; opacity: .22; }
+             mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, rgba(0,0,0,.35) 100%);
+             -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, rgba(0,0,0,.35) 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .30; pointer-events: none;
+          animation: float 16s ease-in-out infinite; }
+  .blob.b1 { width: 380px; height: 380px; background: var(--accent); top: -80px; right: -60px; }
+  .blob.b2 { width: 320px; height: 320px; background: var(--accent-2); bottom: -100px; left: -80px; animation-delay: -8s; opacity: .20; }
+  .blob.b3 { width: 260px; height: 260px; background: #7048e8; top: 45%; left: 55%; animation-delay: -4s; opacity: .12; }
+  section { background: transparent; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .nav-resume { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px;
+                background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; transition: transform .2s, box-shadow .2s; }
+  .nav-resume:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
+  .nav-resume svg { width: 14px; height: 14px; }
+  @media (max-width: 480px) { nav ul li:nth-child(1), nav ul li:nth-child(4) { display: none; } .nav-resume { padding: 0 10px; } }
   @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px, 25px) scale(1.08); } }
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted);
              background: var(--surface); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 20px; }
@@ -202,6 +212,7 @@
 </head>
 <body>
 <div id="progress"></div>
+<div class="page-bg" aria-hidden="true"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
 <nav>
   <div class="wrap">
@@ -213,16 +224,17 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-    </button>
+    <div class="nav-actions">
+      <a class="nav-resume" href="Vritika_Srivastava_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Resume</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
 <main id="top">
   <header class="hero">
-    <div class="hero-bg"></div>
-    <div class="blob b1"></div><div class="blob b2"></div>
     <div class="wrap">
       <div class="eyebrow reveal"><span class="dot"></span> Open to internships &amp; full-time roles · New York</div>
       <h1 class="reveal">Hi, I'm Vritika.<br><span class="grad">I turn messy data into tools people use.</span></h1>
