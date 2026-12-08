@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vritika Srivastava</title>
+<meta name="description" content="Vritika Srivastava: NYU CS master's student building AI systems, data tools, and dashboards from real-world data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1c1b19; --muted: #5f5c55;
+    --line: #e6e2d9; --accent: #3b5bdb; --accent-soft: #edf1ff; --tag: #f2efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1c1c1a; --text: #edebe6; --muted: #a8a49b;
+      --line: #2e2d2a; --accent: #8ea6ff; --accent-soft: #1f2540; --tag: #262522;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-weight: 600; color: var(--text); }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  @media (max-width: 600px) { nav ul { gap: 12px; font-size: 13px; } nav .brand { display: none; } }
+
+  header { padding: 72px 0 48px; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(36px, 6vw, 52px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .tagline { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line);
+         border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 24px; font-weight: 600; }
+  .about p { margin: 0 0 12px; max-width: 700px; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 700px) { .projects { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .card p { margin: 0 0 14px; font-size: 15px; }
+  .card .metric { font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .tag { background: var(--tag); color: var(--muted); font-size: 12px; padding: 3px 8px; border-radius: 6px; }
+  .card .cardlinks { display: flex; gap: 14px; font-size: 14px; font-weight: 500; margin-top: 14px; }
+
+  .job { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; margin-bottom: 28px; }
+  .job h3 { margin: 0; font-size: 17px; }
+  .job .role { color: var(--muted); margin: 2px 0 8px; font-size: 15px; }
+  .job .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .job ul { grid-column: 1 / -1; margin: 0; padding-left: 18px; }
+  .job li { margin-bottom: 4px; font-size: 15px; }
+  @media (max-width: 600px) { .job { grid-template-columns: 1fr; } .job .date { margin-bottom: 4px; } }
+
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 10px 20px; font-size: 15px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+  @media (max-width: 600px) { .skills { grid-template-columns: 1fr; gap: 2px; } .skills dd { margin-bottom: 10px; } }
+
+  .edu { display: grid; gap: 14px; }
+  .edu div { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .edu .muted { color: var(--muted); }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Vritika Srivastava</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Vritika Srivastava</h1>
+    <p class="tagline">I turn messy, real-world data into AI systems, dashboards, and tools people actually use. M.S. Computer Science at NYU, former health-tech startup co-founder, based in New York.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:vs3518@nyu.edu">Email me</a>
+      <a class="btn" href="https://github.com/Vritika0703">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/">LinkedIn</a>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2>About</h2>
+    <p>I like problems where the hard part is understanding how people actually work. As co-founder of Neptune Solutions, I worked with a clinic's doctor and clinicians to map how they monitored patients, then led the redesign into an automated risk-alert platform tracking 500+ live data streams, which made emergency response 40% faster.</p>
+    <p>Today I'm a Course Assistant for NYU's graduate Deep Learning course and build projects across data pipelines, dashboards, and LLM agents. I care about whether what I build holds up on real data and gets used, not just whether it runs.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="projects">
+
+      <article class="card">
+        <h3>CityPulse</h3>
+        <p class="sub">Multi-agent urban intelligence on live NYC 311 data</p>
+        <p>Interactive dashboard with heatmaps and hotspot analysis across all five boroughs. Three AI agents analyze infrastructure risk, transit, and commercial vitality in <span class="metric">under a second</span>, grounded with RAG, plus a simulator for policy changes.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">ChromaDB</span><span class="tag">Groq</span><span class="tag">Plotly</span><span class="tag">Leaflet</span></div>
+        <div class="cardlinks"><a href="https://city-pulse-henna.vercel.app">Live demo →</a><a href="https://github.com/Vritika0703/City-Pulse">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Nomz</h3>
+        <p class="sub">NYC restaurant data platform</p>
+        <p>Cleaned and merged <span class="metric">10K+ records</span> from 3 NYC Open Data feeds into one schema. A scoring tool compares restaurants on inspection grades, reviews, and price, with an interactive map and sub-second search.</p>
+        <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Pandas</span><span class="tag">Leaflet</span><span class="tag">AWS</span></div>
+        <div class="cardlinks"><a href="https://nomz-app-2e9u.onrender.com">Live demo →</a><a href="https://github.com/Vritika0703/nomz-restaurant-app">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Pocket Myth</h3>
+        <p class="sub">NFL receiver fit from player-tracking data</p>
+        <p>A decision tool for scouts and GMs: is a receiver good at getting open, and would he fit a team's quarterback? Validated on 7 real mid-season QB changes (<span class="metric">r = 0.52</span>, rising to 0.93 with larger samples), and the data overturned a common assumption.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Survival analysis</span><span class="tag">Matplotlib</span></div>
+        <div class="cardlinks"><a href="https://noobacker.github.io/receiver-fit/">Live demo →</a><a href="https://github.com/Vritika0703/Pocket_Myth">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3>ThinklyticsAI</h3>
+        <p class="sub">Reliable LLM decision assistant</p>
+        <p>Breaks complex decisions into practical, optimistic, and worst-case views. Local classifiers pre-tag each request (<span class="metric">85%</span> holdout accuracy), and a self-healing model fallback with schema guardrails keeps output structured under API rate limits.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">Gemini</span><span class="tag">Pydantic</span></div>
+        <div class="cardlinks"><a href="https://github.com/Vritika0703/Thinklytics_AI">Code →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>IngestaBot</h3>
+        <p class="sub">Serverless restaurant recommendation pipeline</p>
+        <p>A Python scraper loads <span class="metric">1,000+ restaurants</span> from the Yelp API into DynamoDB and OpenSearch. A chatbot takes requests, queued workers process them, and recommendations arrive by email, with retries for failures.</p>
+        <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">Lex</span><span class="tag">SQS</span><span class="tag">DynamoDB</span><span class="tag">OpenSearch</span></div>
+        <div class="cardlinks"><a href="https://github.com/Vritika0703/IngestaBot">Code →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Vision Vault</h3>
+        <p class="sub">AI photo search on AWS</p>
+        <p>Upload photos and they're labeled automatically with Rekognition, indexed in OpenSearch, and searchable in plain English through Lex. All infrastructure is provisioned with Terraform.</p>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Rekognition</span><span class="tag">Terraform</span><span class="tag">React</span></div>
+        <div class="cardlinks"><a href="https://github.com/Vritika0703/Vision-Vault">Code →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div><h3>New York University</h3><p class="role">Course Assistant, Deep Learning (Prof. Chinmay Hegde)</p></div>
+      <span class="date">Sep 2026 – Present</span>
+      <ul>
+        <li>Trained a ~10M-parameter GPT-style transformer from scratch on 25M tokens and ran Vision Transformer ablations.</li>
+        <li>Diagnosed why an image model scored 96% in validation but 82–88% on test data, traced it to distribution shift, and fixed it (92.9% test accuracy).</li>
+        <li>Evaluate work on transformers, tokenization, and RL for 140+ students.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div><h3>Neptune Solutions</h3><p class="role">Co-Founder &amp; Project Lead</p></div>
+      <span class="date">Dec 2023 – Aug 2025</span>
+      <ul>
+        <li>Worked with a clinic's doctor and clinicians to map their patient-monitoring workflow, then led its redesign into an automated risk-alert platform tracking 500+ live streams.</li>
+        <li>Anomaly-detection models reached 72% early-risk accuracy; emergency response became 40% faster.</li>
+        <li>Deployed real-time inference on AWS Lambda + SQS with dashboards for clinical staff.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div><h3>Extion Infotech</h3><p class="role">AI/ML Intern</p></div>
+      <span class="date">Nov 2024 – Mar 2025</span>
+      <ul>
+        <li>Built end-to-end ML pipelines on real business data, from cleaning to evaluated models.</li>
+        <li>Improved F1-score by 12% and built dashboards for non-technical stakeholders.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, SQL, JavaScript, Java</dd>
+      <dt>AI &amp; LLMs</dt><dd>Multi-agent systems, RAG, MCP, PyTorch, scikit-learn, Transformers</dd>
+      <dt>Data &amp; dashboards</dt><dd>Pandas, NumPy, Excel, Google Sheets, Streamlit, Plotly, Matplotlib</dd>
+      <dt>Backend &amp; cloud</dt><dd>FastAPI, Django, React, PostgreSQL, MongoDB, AWS, Terraform, Docker</dd>
+      <dt>AI-assisted dev</dt><dd>Claude Code, Codex, GitHub Copilot</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education &amp; research</h2>
+    <div class="edu">
+      <div><span><strong>New York University</strong>: M.S., Computer Science</span><span class="muted">2025 – 2027</span></div>
+      <div><span><strong>CMR Institute of Technology</strong>: B.E., Artificial Intelligence &amp; Data Science</span><span class="muted">2021 – 2025</span></div>
+      <div><span>Paper: <a href="https://drive.google.com/file/d/1yaxhjKNgS1l0uJaUrEJ9Gi-zcccaYBpP/view?pli=1">Multipurpose Footwear with Light-Sensitive LEDs and Obstacle Detection System</a> (AICECS)</span><span class="muted">2023</span></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    Let's talk: <a href="mailto:vs3518@nyu.edu">vs3518@nyu.edu</a> · <a href="https://github.com/Vritika0703">GitHub</a> · <a href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
