@@ -6,7 +6,16 @@
 <title>Vritika Srivastava</title>
 <meta name="description" content="Vritika Srivastava: NYU CS master's student building AI systems, data tools, and dashboards from real-world data.">
 <meta property="og:title" content="Vritika Srivastava">
-<meta property="og:description" content="AI systems, data tools, and dashboards built from real-world data.">
+<meta property="og:description" content="I turn messy data into AI systems, dashboards, and tools people use. M.S. CS @ NYU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vritika0703.github.io/">
+<meta property="og:image" content="https://vritika0703.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vritika Srivastava">
+<meta name="twitter:description" content="I turn messy data into AI systems, dashboards, and tools people use.">
+<meta name="twitter:image" content="https://vritika0703.github.io/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -121,6 +130,9 @@
   .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
   .card:hover::before { opacity: 1; }
   .card.hide { display: none; }
+  .card-img { margin: -22px -22px 18px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .card:hover .card-img img { transform: scale(1.04); }
   .card .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
   .card h3 { margin: 0 0 4px; font-size: 20px; }
   .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
@@ -218,6 +230,7 @@
       <div class="links reveal">
         <a class="btn primary" href="#projects">See my work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="Vritika_Srivastava_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Resume</a>
         <a class="btn" href="https://github.com/Vritika0703" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
           GitHub</a>
@@ -267,6 +280,7 @@
 
       <div class="projects">
         <article class="card reveal" data-cat="ai data">
+          <div class="card-img"><img src="assets/citypulse.jpg" alt="CityPulse cover: multi-agent urban intelligence on NYC 311 data" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">AI · Data</div>
           <h3>CityPulse</h3>
           <p class="sub">Multi-agent urban intelligence on live NYC 311 data</p>
@@ -282,6 +296,7 @@
         </article>
 
         <article class="card reveal" data-cat="data cloud">
+          <div class="card-img"><img src="assets/nomz.jpg" alt="Nomz homepage screenshot" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">Data · Backend</div>
           <h3>Nomz</h3>
           <p class="sub">NYC restaurant data platform</p>
@@ -297,6 +312,7 @@
         </article>
 
         <article class="card reveal" data-cat="data">
+          <div class="card-img"><img src="assets/pocketmyth.jpg" alt="Pocket Myth chart: how often each receiver is open before each team's QB throws" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">Data analysis</div>
           <h3>Pocket Myth</h3>
           <p class="sub">NFL receiver fit from player-tracking data</p>
@@ -312,6 +328,7 @@
         </article>
 
         <article class="card reveal" data-cat="ai">
+          <div class="card-img"><img src="assets/thinklytics.jpg" alt="ThinklyticsAI cover" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">AI · LLMs</div>
           <h3>ThinklyticsAI</h3>
           <p class="sub">Reliable LLM decision assistant</p>
@@ -327,6 +344,7 @@
         </article>
 
         <article class="card reveal" data-cat="cloud data">
+          <div class="card-img"><img src="assets/ingestabot.jpg" alt="IngestaBot AWS architecture diagram" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">Cloud · Automation</div>
           <h3>IngestaBot</h3>
           <p class="sub">Serverless restaurant recommendation pipeline</p>
@@ -342,6 +360,7 @@
         </article>
 
         <article class="card reveal" data-cat="cloud ai">
+          <div class="card-img"><img src="assets/visionvault.jpg" alt="Vision Vault cover" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">Cloud · AI</div>
           <h3>Vision Vault</h3>
           <p class="sub">AI photo search on AWS</p>
@@ -428,6 +447,7 @@
         <button class="btn primary" id="copyEmail">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           <span id="emailText">vs3518@nyu.edu</span></button>
+        <a class="btn" href="Vritika_Srivastava_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Resume</a>
         <a class="btn" href="https://github.com/Vritika0703" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
