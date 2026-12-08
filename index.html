@@ -197,6 +197,20 @@
   footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
 
 
+
+  /* skills -> proof */
+  .pill.linked { cursor: pointer; position: relative; padding-right: 22px; }
+  .pill.linked::after { content: "↗"; position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 10px; color: var(--accent); opacity: .7; }
+  .pill.linked:hover, .pill.linked.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .pill:not(.linked) { opacity: .85; }
+  .skill-banner { display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 20px; padding: 10px 14px; border-radius: 12px;
+                  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); font-size: 14px; }
+  .skill-banner.show { display: flex; animation: fadeIn .2s ease; }
+  .skill-banner button { margin-left: auto; border: 0; background: none; color: var(--accent); font: 600 14px Inter, sans-serif; cursor: pointer; }
+  .card.dim, .job.dim { opacity: .28; filter: grayscale(.5); }
+  .card.match { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .job.match { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin-left: -12px; }
+
   /* command palette */
   .kbd-hint { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line);
               background: var(--surface); color: var(--muted); font: 500 13px Inter, sans-serif; cursor: pointer; transition: border-color .2s, color .2s; }
@@ -313,6 +327,7 @@
     <div class="wrap">
       <h2 class="reveal">Selected projects</h2>
       <p class="section-sub reveal">Filter by area, and open any card for the full story.</p>
+      <div class="skill-banner" id="skillBanner" role="status"><span id="skillBannerText"></span><button id="skillClear">Show all ×</button></div>
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="ai">AI &amp; Agents</button>
@@ -458,7 +473,7 @@
   <section id="skills">
     <div class="wrap">
       <h2 class="reveal">Skills</h2>
-      <p class="section-sub reveal">Tools I use to build, ship, and analyze.</p>
+      <p class="section-sub reveal">Tools I use to build, ship, and analyze. Click a skill marked ↗ to see where I used it.</p>
       <div class="skill-groups">
         <div class="skill-group reveal"><h3>Languages</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">Java</span></div></div>
         <div class="skill-group reveal"><h3>AI &amp; LLMs</h3><div class="pills"><span class="pill">Multi-agent systems</span><span class="pill">RAG</span><span class="pill">MCP</span><span class="pill">PyTorch</span><span class="pill">scikit-learn</span><span class="pill">Transformers</span></div></div>
@@ -689,6 +704,63 @@
   list.addEventListener('mousemove', function (e) { var li = e.target.closest('.cmdk-item'); if (li && +li.dataset.i !== active) { active = +li.dataset.i; render(); } });
   list.addEventListener('click', function (e) { var li = e.target.closest('.cmdk-item'); if (li) { active = +li.dataset.i; runActive(); } });
   root.addEventListener('click', function (e) { if (e.target === root) closePalette(); });
+})();
+</script>
+
+<script>
+(function () {
+  // skill -> where it's proven: project card titles or experience entries (by h3 text)
+  var proof = {
+    'Python': ['CityPulse','Nomz','Pocket Myth','ThinklyticsAI','IngestaBot','Vision Vault'],
+    'SQL': ['Nomz'], 'JavaScript': ['CityPulse','IngestaBot','Vision Vault'],
+    'Multi-agent systems': ['CityPulse'], 'RAG': ['CityPulse'],
+    'PyTorch': ['job:New York University'], 'Transformers': ['job:New York University'],
+    'scikit-learn': ['CityPulse','ThinklyticsAI','job:Neptune Solutions','job:Extion Infotech'],
+    'Pandas': ['CityPulse','Nomz','Pocket Myth'], 'NumPy': ['Pocket Myth','job:Neptune Solutions'],
+    'Streamlit': ['job:Neptune Solutions','job:Extion Infotech'],
+    'Plotly': ['CityPulse'], 'Matplotlib': ['Pocket Myth'],
+    'FastAPI': ['CityPulse','ThinklyticsAI'], 'Django': ['Nomz'], 'React': ['CityPulse','Vision Vault'],
+    'PostgreSQL': ['Nomz'], 'AWS': ['Nomz','IngestaBot','Vision Vault','job:Neptune Solutions'],
+    'Terraform': ['Vision Vault'], 'Claude Code': ['CityPulse']
+  };
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var jobs = Array.prototype.slice.call(document.querySelectorAll('.job'));
+  var banner = document.getElementById('skillBanner'), bannerText = document.getElementById('skillBannerText');
+  function title(el) { return el.querySelector('h3').textContent.trim(); }
+  function clear() {
+    cards.concat(jobs).forEach(function (el) { el.classList.remove('dim', 'match'); });
+    document.querySelectorAll('.pill.on').forEach(function (p) { p.classList.remove('on'); });
+    banner.classList.remove('show');
+  }
+  function show(skill, pill) {
+    clear();
+    var list = proof[skill], projs = list.filter(function (x) { return x.indexOf('job:') !== 0; }),
+        js = list.filter(function (x) { return x.indexOf('job:') === 0; }).map(function (x) { return x.slice(4); });
+    pill.classList.add('on');
+    var all = document.querySelector('.chip[data-filter="all"]'); if (all) all.click();
+    if (projs.length) {
+      cards.forEach(function (c) { var m = projs.indexOf(title(c)) > -1; c.classList.add(m ? 'match' : 'dim'); c.classList.add('in'); });
+      var extra = js.length ? ' (also in my work at ' + js.join(', ') + ')' : '';
+      bannerText.innerHTML = '<b>' + skill + '</b> is used in ' + projs.length + ' project' + (projs.length > 1 ? 's' : '') + extra + '.';
+      banner.classList.add('show');
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      jobs.forEach(function (j) { var m = js.indexOf(title(j)) > -1; j.classList.add(m ? 'match' : 'dim'); j.classList.add('in'); });
+      document.getElementById('experience').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { jobs.forEach(function (j) { j.classList.remove('dim', 'match'); }); pill.classList.remove('on'); }, 3500);
+    }
+  }
+  document.querySelectorAll('.pill').forEach(function (pill) {
+    var skill = pill.textContent.trim();
+    if (!proof[skill]) return;
+    pill.classList.add('linked');
+    pill.setAttribute('role', 'button'); pill.setAttribute('tabindex', '0');
+    pill.setAttribute('title', 'See where I used ' + skill);
+    pill.addEventListener('click', function () { show(skill, pill); });
+    pill.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(skill, pill); } });
+  });
+  document.getElementById('skillClear').addEventListener('click', clear);
+  document.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function (e) { if (e.isTrusted) clear(); }); });
 })();
 </script>
 </body>
