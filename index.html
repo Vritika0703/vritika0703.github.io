@@ -367,6 +367,22 @@
             <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
         </article>
 
+        <article class="card reveal" data-cat="cloud">
+          <div class="card-img"><img src="assets/cinenova.jpg" alt="Cine-Nova live site: movie discovery home page with a featured film in the spotlight" loading="lazy" width="1200" height="675"></div>
+          <div class="kicker">Backend · APIs</div>
+          <h3>Cine-Nova</h3>
+          <p class="sub">Movie and TV discovery app on the TMDb API</p>
+          <p>Team web app for searching, filtering, and saving movies and shows. I built the <span class="metric">/api/search</span> endpoint.</p>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">TMDb API</span><span class="tag">Firebase</span></div>
+          <div class="details"><div><dl>
+            <dt>Problem</dt><dd>The frontend needs clean, validated movie data without exposing the TMDb key to the browser.</dd>
+            <dt>What I built</dt><dd>The Express search endpoint: input validation for query, page, and year; pagination; cached TMDb calls through the team's client; poster CDN URLs; a demo-data fallback for local runs; and its tests. Built as a team project.</dd>
+            <dt>Result</dt><dd>Search powers the live app alongside teammates' discover, accounts, and reviews features.</dd>
+          </dl></div></div>
+          <div class="card-actions"><a href="https://cinenova-beta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Vritika0703/Cine-Nova" target="_blank" rel="noopener">Code</a>
+            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        </article>
+
         <article class="card reveal" data-cat="data">
           <div class="card-img"><img src="assets/pocketmyth.jpg?v=2" alt="Pocket Myth live site: pick a receiver and a team to see how often he would be open in time" loading="lazy" width="1200" height="675"></div>
           <div class="kicker">Data analysis</div>
@@ -659,12 +675,14 @@
     { g: 'Quick actions', ico: '🌓', t: 'Toggle light / dark mode', k: 'theme', run: function () { document.getElementById('themeBtn').click(); } },
     { g: 'Projects', ico: '🌆', t: 'CityPulse', hint: 'AI agents · NYC 311', k: 'rag agents map dashboard', run: function () { openProject('CityPulse'); } },
     { g: 'Projects', ico: '🍜', t: 'Nomz', hint: 'Restaurant data platform', k: 'etl django postgres food', run: function () { openProject('Nomz'); } },
+    { g: 'Projects', ico: '🎬', t: 'Cine-Nova', hint: 'Movie discovery API', k: 'express node tmdb movies search', run: function () { openProject('Cine-Nova'); } },
     { g: 'Projects', ico: '🏈', t: 'Pocket Myth', hint: 'NFL tracking data', k: 'football sports analysis', run: function () { openProject('Pocket Myth'); } },
     { g: 'Projects', ico: '🧠', t: 'ThinklyticsAI', hint: 'Reliable LLM assistant', k: 'llm gemini guardrails', run: function () { openProject('ThinklyticsAI'); } },
     { g: 'Projects', ico: '🤖', t: 'IngestaBot', hint: 'Serverless AWS pipeline', k: 'aws chatbot lex yelp', run: function () { openProject('IngestaBot'); } },
     { g: 'Projects', ico: '📸', t: 'Vision Vault', hint: 'AI photo search', k: 'aws rekognition terraform', run: function () { openProject('Vision Vault'); } },
     { g: 'Live demos', ico: '↗', t: 'CityPulse live demo', k: 'demo', run: function () { open('https://city-pulse-henna.vercel.app'); } },
     { g: 'Live demos', ico: '↗', t: 'Nomz live demo', k: 'demo', run: function () { open('https://nomz-app-2e9u.onrender.com'); } },
+    { g: 'Live demos', ico: '↗', t: 'Cine-Nova live demo', k: 'demo', run: function () { open('https://cinenova-beta.vercel.app'); } },
     { g: 'Live demos', ico: '↗', t: 'Pocket Myth live demo', k: 'demo', run: function () { open('https://noobacker.github.io/receiver-fit/'); } },
     { g: 'Jump to', ico: '#', t: 'About', run: function () { go('#about'); } },
     { g: 'Jump to', ico: '#', t: 'Experience', k: 'work jobs nyu neptune', run: function () { go('#experience'); } },
@@ -711,7 +729,7 @@
   // skill -> where it's proven: project card titles or experience entries (by h3 text)
   var proof = {
     'Python': ['CityPulse','Nomz','Pocket Myth','ThinklyticsAI','IngestaBot','Vision Vault'],
-    'SQL': ['Nomz'], 'JavaScript': ['CityPulse','IngestaBot','Vision Vault'],
+    'SQL': ['Nomz'], 'JavaScript': ['CityPulse','Cine-Nova','IngestaBot','Vision Vault'],
     'Multi-agent systems': ['CityPulse'], 'RAG': ['CityPulse'], 'ChromaDB': ['CityPulse'],
     'Prompt engineering': ['CityPulse','ThinklyticsAI'], 'Guardrails': ['ThinklyticsAI'],
     'PyTorch': ['job:New York University'], 'Transformers': ['job:New York University'],
@@ -722,7 +740,7 @@
     'Streamlit': ['job:Neptune Solutions','job:Extion Infotech'],
     'Plotly': ['CityPulse'], 'Matplotlib': ['Pocket Myth'], 'Leaflet': ['CityPulse','Nomz'],
     'FastAPI': ['CityPulse','ThinklyticsAI'], 'Django': ['Nomz'], 'React': ['CityPulse','Vision Vault'],
-    'REST APIs': ['CityPulse','Nomz','IngestaBot','Vision Vault'], 'Pydantic': ['ThinklyticsAI'],
+    'REST APIs': ['CityPulse','Nomz','Cine-Nova','IngestaBot','Vision Vault'], 'Pydantic': ['ThinklyticsAI'],
     'PostgreSQL': ['Nomz'], 'DynamoDB': ['IngestaBot'],
     'AWS Lambda': ['IngestaBot','Vision Vault','job:Neptune Solutions'], 'S3': ['Nomz','IngestaBot','Vision Vault'],
     'SQS': ['IngestaBot','job:Neptune Solutions'], 'API Gateway': ['IngestaBot','Vision Vault'],
