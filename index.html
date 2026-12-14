@@ -3,789 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vritika Srivastava</title>
-<meta name="description" content="Vritika Srivastava: NYU CS master's student building AI systems, data tools, and dashboards from real-world data.">
-<meta property="og:title" content="Vritika Srivastava">
-<meta property="og:description" content="I turn messy data into AI systems, dashboards, and tools people use. M.S. CS @ NYU.">
+<title>Vritika Srivastava: ML and data engineer, NYU M.S. CS</title>
+<meta name="description" content="Vritika Srivastava builds ML and data tools and tests whether they hold up on real data. M.S. Computer Science at NYU (2027), Course Assistant for graduate Deep Learning.">
+<link rel="canonical" href="https://vritika0703.github.io/">
+<meta name="theme-color" content="#F3F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Vritika Srivastava">
+<meta property="og:title" content="Vritika Srivastava: ML and data engineer">
+<meta property="og:description" content="I build ML and data tools, then test whether they hold up on real data. M.S. CS at NYU, 2027.">
 <meta property="og:url" content="https://vritika0703.github.io/">
 <meta property="og:image" content="https://vritika0703.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vritika Srivastava, portfolio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vritika Srivastava">
-<meta name="twitter:description" content="I turn messy data into AI systems, dashboards, and tools people use.">
-<meta name="twitter:image" content="https://vritika0703.github.io/assets/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f4f2ec; --text: #1c1b19; --muted: #5f5c55;
-    --line: #e6e2d9; --accent: #3b5bdb; --accent-2: #0ca678; --accent-soft: #edf1ff; --tag: #f2efe8;
-    --glow: rgba(59, 91, 219, 0.12); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
-  }
-  :root[data-theme="dark"] {
-    --bg: #121211; --surface: #1b1b19; --surface-2: #222220; --text: #edebe6; --muted: #a8a49b;
-    --line: #2e2d2a; --accent: #8ea6ff; --accent-2: #38d9a9; --accent-soft: #1f2540; --tag: #262522;
-    --glow: rgba(142, 166, 255, 0.14); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121211; --surface: #1b1b19; --surface-2: #222220; --text: #edebe6; --muted: #a8a49b;
-      --line: #2e2d2a; --accent: #8ea6ff; --accent-2: #38d9a9; --accent-soft: #1f2540; --tag: #262522;
-      --glow: rgba(142, 166, 255, 0.14); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; transition: background .3s, color .3s; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-  /* progress bar */
-  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50;
-              background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-
-  /* nav */
-  nav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 85%, transparent);
-        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 12px; }
-  .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-  .brand span { color: var(--accent); }
-  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  nav ul a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: color .2s, background .2s; }
-  nav ul a:hover { text-decoration: none; color: var(--text); background: var(--surface-2); }
-  nav ul a.active { color: var(--accent); background: var(--accent-soft); }
-  .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); width: 36px; height: 36px;
-               border-radius: 10px; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; transition: transform .2s; }
-  .theme-btn:hover { transform: rotate(15deg); }
-  .theme-btn svg { width: 18px; height: 18px; }
-  @media (max-width: 640px) { nav ul a { padding: 6px 6px; font-size: 13px; } .brand { display: none; } }
-  @media (max-width: 420px) { nav ul li:first-child { display: none; } nav ul { gap: 0; } }
-
-  /* hero */
-  header.hero { position: relative; padding: 96px 0 72px; }
-  /* site-wide background: dotted grid + soft color glows, fixed behind every section */
-  .page-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .page-bg .grid { position: absolute; inset: 0;
-             background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px;
-             mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, rgba(0,0,0,.35) 100%);
-             -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, rgba(0,0,0,.35) 100%); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .30; pointer-events: none;
-          animation: float 16s ease-in-out infinite; }
-  .blob.b1 { width: 380px; height: 380px; background: var(--accent); top: -80px; right: -60px; }
-  .blob.b2 { width: 320px; height: 320px; background: var(--accent-2); bottom: -100px; left: -80px; animation-delay: -8s; opacity: .20; }
-  .blob.b3 { width: 260px; height: 260px; background: #7048e8; top: 45%; left: 55%; animation-delay: -4s; opacity: .12; }
-  section { background: transparent; }
-  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .nav-resume { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px;
-                background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; transition: transform .2s, box-shadow .2s; }
-  .nav-resume:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
-  .nav-resume svg { width: 14px; height: 14px; }
-  @media (max-width: 480px) { nav ul li:nth-child(1), nav ul li:nth-child(4) { display: none; } .nav-resume { padding: 0 10px; } }
-  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px, 25px) scale(1.08); } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted);
-             background: var(--surface); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 20px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 var(--accent-2); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
-  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
-  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tagline { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 640px; margin: 0 0 28px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line);
-         border-radius: 10px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500;
-         transition: transform .2s, border-color .2s, box-shadow .2s; }
-  .btn:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn svg { width: 16px; height: 16px; }
-
-  /* stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .stat b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
-  .stat span { font-size: 13px; color: var(--muted); }
-  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-  /* sections */
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .section-sub { color: var(--muted); margin: 0 0 28px; }
-  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
-  .about-grid p { margin: 0 0 14px; }
-  .now { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .now h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .now ul { margin: 0; padding: 0; list-style: none; }
-  .now li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
-  .now li:last-child { border-bottom: 0; }
-  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
-
-  /* filters */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 999px;
-          font: 500 14px Inter, sans-serif; cursor: pointer; transition: all .2s; }
-  .chip:hover { color: var(--text); border-color: var(--accent); }
-  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* project cards */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
-  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
-          display: flex; flex-direction: column; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s, opacity .3s; }
-  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-                  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%); }
-  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-  .card:hover::before { opacity: 1; }
-  .card.hide { display: none; }
-  .card-img { margin: -22px -22px 18px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--surface-2); }
-  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-  .card:hover .card-img img { transform: scale(1.04); }
-  .card .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
-  .card h3 { margin: 0 0 4px; font-size: 20px; }
-  .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
-  .card p { margin: 0 0 14px; font-size: 15px; }
-  .metric { font-weight: 600; color: var(--text); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
-  .tag { background: var(--tag); color: var(--muted); font-size: 12px; padding: 3px 8px; border-radius: 6px; }
-  .card-actions { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; margin-top: 16px; flex-wrap: wrap; }
-  .more { background: none; border: 0; padding: 0; color: var(--muted); font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
-  .more:hover { color: var(--text); }
-  .more svg { width: 14px; height: 14px; transition: transform .3s; }
-  .card.open .more svg { transform: rotate(180deg); }
-  .details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
-  .details > div { overflow: hidden; }
-  .card.open .details { grid-template-rows: 1fr; }
-  .details dl { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; }
-  .details dt { font-weight: 600; margin-top: 8px; }
-  .details dd { margin: 2px 0 0; color: var(--muted); }
-
-  /* timeline */
-  .timeline { position: relative; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .job { position: relative; margin-bottom: 36px; }
-  .job::before { content: ""; position: absolute; left: -28px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
-                 background: var(--surface); border: 3px solid var(--accent); }
-  .job:first-child::before { border-color: var(--accent-2); }
-  .job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .job h3 { margin: 0; font-size: 18px; }
-  .job .role { color: var(--muted); margin: 2px 0 10px; font-size: 15px; }
-  .job .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .job ul { margin: 0; padding-left: 18px; }
-  .job li { margin-bottom: 5px; font-size: 15px; }
-
-  /* skills */
-  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .skill-group h3 { margin: 0 0 12px; font-size: 15px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill { font-size: 13px; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); transition: all .2s; cursor: default; }
-  .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-
-  .edu { display: grid; gap: 12px; }
-  .edu div { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
-  .muted { color: var(--muted); }
-
-  /* contact */
-  .contact { text-align: center; padding: 80px 0; }
-  .contact h2 { font-size: clamp(30px, 5vw, 42px); }
-  .contact .links { justify-content: center; margin-top: 24px; }
-  .copy-note { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--accent-2); opacity: 0; transition: opacity .3s; }
-  .copy-note.show { opacity: 1; }
-  footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
-
-
-
-  /* skills -> proof */
-  .pill.linked { cursor: pointer; position: relative; padding-right: 22px; }
-  .pill.linked::after { content: "↗"; position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 10px; color: var(--accent); opacity: .7; }
-  .pill.linked:hover, .pill.linked.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .pill:not(.linked) { opacity: .85; }
-  .skill-banner { display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 20px; padding: 10px 14px; border-radius: 12px;
-                  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); font-size: 14px; }
-  .skill-banner.show { display: flex; animation: fadeIn .2s ease; }
-  .skill-banner button { margin-left: auto; border: 0; background: none; color: var(--accent); font: 600 14px Inter, sans-serif; cursor: pointer; }
-  .card.dim, .job.dim, .reveal.in.dim { opacity: .28; filter: grayscale(.5); }
-  .card.match { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
-  .job.match { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin-left: -12px; }
-
-  /* command palette */
-  .kbd-hint { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line);
-              background: var(--surface); color: var(--muted); font: 500 13px Inter, sans-serif; cursor: pointer; transition: border-color .2s, color .2s; }
-  .kbd-hint:hover { border-color: var(--accent); color: var(--text); }
-  .kbd-hint kbd, .cmdk kbd { font: 600 11px Inter, sans-serif; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); }
-  @media (max-width: 760px) { .kbd-hint .label, .kbd-hint kbd { display: none; } .kbd-hint { width: 36px; padding: 0; justify-content: center; } }
-  .cmdk-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(10,10,12,.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-                   display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
-  .cmdk-backdrop.open { display: flex; animation: fadeIn .15s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .cmdk { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
-          overflow: hidden; animation: pop .18s ease; }
-  @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
-  .cmdk-input { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .cmdk-input svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
-  .cmdk-input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font: 16px Inter, sans-serif; }
-  .cmdk-list { max-height: 52vh; overflow-y: auto; padding: 8px; margin: 0; list-style: none; }
-  .cmdk-group { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 10px 6px; }
-  .cmdk-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; cursor: pointer; font-size: 15px; color: var(--text); }
-  .cmdk-item .ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); font-size: 14px; flex-shrink: 0; }
-  .cmdk-item .hint { margin-left: auto; font-size: 12px; color: var(--muted); }
-  .cmdk-item.active { background: var(--accent-soft); }
-  .cmdk-item.active .ico { background: var(--accent); color: #fff; }
-  .cmdk-empty { padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
-  .cmdk-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-  .cmdk-foot span { display: inline-flex; align-items: center; gap: 6px; }
-  @media (max-width: 600px) { .cmdk-foot { display: none; } }
-
-  /* reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
-</style>
-<script>
-  (function () {
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  })();
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vritika Srivastava","url":"https://vritika0703.github.io/","jobTitle":"ML and data engineer (M.S. Computer Science student)","alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"CMR Institute of Technology"}],"sameAs":["https://github.com/Vritika0703","https://www.linkedin.com/in/vritika-srivastava-05a64924a/"]}
 </script>
 </head>
 <body>
-<div id="progress"></div>
-<div class="page-bg" aria-hidden="true"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
+<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">Vritika<span>.</span></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="kbd-hint" id="cmdkBtn" aria-label="Open quick search (Command K)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="label">Search</span><kbd id="cmdkKey">⌘K</kbd></button>
-      <a class="nav-resume" href="Vritika_Srivastava_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Resume</a>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-      </button>
+    <a class="home" href="./">Vritika Srivastava</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="Vritika_Srivastava_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" hidden>Dark mode</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Vritika Srivastava</h1>
+        <p class="lede">I build ML and data tools, then test whether they hold up on real data.</p>
+        <p class="status">M.S. Computer Science at NYU, graduating May 2027, and Course Assistant for the graduate Deep Learning course. Based in New York, open to relocation. Looking for ML, data and AI engineering internships and full-time roles.</p>
+        <ul class="actions">
+          <li><a class="email" href="mailto:vs3518@nyu.edu">vs3518@nyu.edu</a></li>
+          <li><a href="Vritika_Srivastava_Resume.pdf">Resume (PDF, 1 page)</a></li>
+          <li><a href="https://github.com/Vritika0703">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <figure class="figure" aria-labelledby="hero-fig-title">
+        <p class="fig-title" id="hero-fig-title">Seven NFL teams changed quarterbacks mid-season. Did my model see the effect coming?</p>
+        <svg class="chart" viewBox="0 0 470 380" role="img" aria-labelledby="hero-t hero-d">
+<title id="hero-t">Predicted versus actual change in how often a receiver was open before the throw, after a quarterback change</title>
+<desc id="hero-d">28 receivers on seven NFL teams that changed quarterbacks in weeks 1 to 8 of 2021. Points rise to the right: correlation 0.52 for all 28, 0.93 for the 11 with 50 or more routes under both quarterbacks.</desc>
+<line class="tick" x1="46.0" y1="16" x2="46.0" y2="332"/>
+<text class="lab" x="46.0" y="348" text-anchor="middle">-6</text>
+<line class="tick" x1="104.6" y1="16" x2="104.6" y2="332"/>
+<text class="lab" x="104.6" y="348" text-anchor="middle">-4</text>
+<line class="tick" x1="163.1" y1="16" x2="163.1" y2="332"/>
+<text class="lab" x="163.1" y="348" text-anchor="middle">-2</text>
+<line class="tick" x1="221.7" y1="16" x2="221.7" y2="332"/>
+<text class="lab" x="221.7" y="348" text-anchor="middle">0</text>
+<line class="tick" x1="280.3" y1="16" x2="280.3" y2="332"/>
+<text class="lab" x="280.3" y="348" text-anchor="middle">+2</text>
+<line class="tick" x1="338.9" y1="16" x2="338.9" y2="332"/>
+<text class="lab" x="338.9" y="348" text-anchor="middle">+4</text>
+<line class="tick" x1="397.4" y1="16" x2="397.4" y2="332"/>
+<text class="lab" x="397.4" y="348" text-anchor="middle">+6</text>
+<line class="tick" x1="456.0" y1="16" x2="456.0" y2="332"/>
+<text class="lab" x="456.0" y="348" text-anchor="middle">+8</text>
+<line class="tick" x1="46" y1="294.8" x2="456" y2="294.8"/>
+<text class="lab" x="38" y="298.8" text-anchor="end">-40</text>
+<line class="tick" x1="46" y1="220.5" x2="456" y2="220.5"/>
+<text class="lab" x="38" y="224.5" text-anchor="end">-20</text>
+<line class="tick" x1="46" y1="146.1" x2="456" y2="146.1"/>
+<text class="lab" x="38" y="150.1" text-anchor="end">0</text>
+<line class="tick" x1="46" y1="71.8" x2="456" y2="71.8"/>
+<text class="lab" x="38" y="75.8" text-anchor="end">+20</text>
+<line class="zero" x1="221.7" y1="16" x2="221.7" y2="332"/>
+<line class="zero" x1="46" y1="146.1" x2="456" y2="146.1"/>
+<text class="axis" x="251" y="372" text-anchor="middle">Predicted change (points)</text>
+<text class="axis" transform="translate(13 174) rotate(-90)" text-anchor="middle">Actual change (points)</text>
+<circle class="pt" style="--i:0" cx="153.1" cy="121.5" r="4.5"><title>Allen Robinson (CHI), Justin Fields to Andy Dalton: predicted -2.3, actual +6.6</title></circle>
+<circle class="pt" style="--i:1" cx="110.8" cy="167.0" r="4.5"><title>Cole Kmet (CHI), Justin Fields to Andy Dalton: predicted -3.8, actual -5.6</title></circle>
+<circle class="pt" style="--i:2" cx="211.9" cy="147.5" r="4.5"><title>Amari Cooper (DAL), Dak Prescott to Cooper Rush: predicted -0.3, actual -0.4</title></circle>
+<circle class="pt" style="--i:3" cx="192.5" cy="175.0" r="4.5"><title>Ezekiel Elliott (DAL), Dak Prescott to Cooper Rush: predicted -1.0, actual -7.8</title></circle>
+<circle class="pt" style="--i:4" cx="176.7" cy="192.6" r="4.5"><title>Dalton Schultz (DAL), Dak Prescott to Cooper Rush: predicted -1.5, actual -12.5</title></circle>
+<circle class="pt" style="--i:5" cx="205.6" cy="108.0" r="4.5"><title>Cedrick Wilson (DAL), Dak Prescott to Cooper Rush: predicted -0.6, actual +10.3</title></circle>
+<circle class="pt" style="--i:6" cx="194.7" cy="129.3" r="4.5"><title>CeeDee Lamb (DAL), Dak Prescott to Cooper Rush: predicted -0.9, actual +4.5</title></circle>
+<circle class="pt" style="--i:7" cx="248.5" cy="175.0" r="4.5"><title>Brandin Cooks (HOU), Davis Mills to Tyrod Taylor: predicted +0.9, actual -7.8</title></circle>
+<circle class="pt" style="--i:8" cx="193.0" cy="323.1" r="4.5"><title>Albert Wilson (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -1.0, actual -47.6</title></circle>
+<circle class="pt" style="--i:9" cx="165.1" cy="232.9" r="4.5"><title>Adam Shaheen (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -1.9, actual -23.3</title></circle>
+<circle class="pt" style="--i:10" cx="251.0" cy="176.1" r="4.5"><title>Durham Smythe (MIA), Tua Tagovailoa to Jacoby Brissett: predicted +1.0, actual -8.1</title></circle>
+<circle class="pt" style="--i:11" cx="90.0" cy="216.2" r="4.5"><title>Keelan Cole (NYJ), Zach Wilson to Mike White: predicted -4.5, actual -18.9</title></circle>
+<text class="note" x="98.0" y="220.2" text-anchor="start">Keelan Cole</text>
+<circle class="pt" style="--i:12" cx="102.2" cy="182.4" r="4.5"><title>Elijah Moore (NYJ), Zach Wilson to Mike White: predicted -4.1, actual -9.8</title></circle>
+<circle class="pt" style="--i:13" cx="86.1" cy="181.4" r="4.5"><title>Michael Carter (NYJ), Zach Wilson to Mike White: predicted -4.6, actual -9.5</title></circle>
+<circle class="pt" style="--i:14" cx="229.7" cy="67.4" r="4.5"><title>Will Dissly (SEA), Russell Wilson to Geno Smith: predicted +0.3, actual +21.2</title></circle>
+<circle class="pt" style="--i:15" cx="277.4" cy="32.4" r="4.5"><title>Mohamed Sanu (SF), Jimmy Garoppolo to Trey Lance: predicted +1.9, actual +30.6</title></circle>
+<text class="note" x="269.4" y="36.4" text-anchor="end">Mohamed Sanu</text>
+<circle class="pt" style="--i:16" cx="252.0" cy="158.4" r="4.5"><title>Brandon Aiyuk (SF), Jimmy Garoppolo to Trey Lance: predicted +1.0, actual -3.3</title></circle>
+<circle class="pt big" style="--i:17" cx="129.8" cy="170.3" r="5.5"><title>Darnell Mooney (CHI), Justin Fields to Andy Dalton: predicted -3.1, actual -6.5</title></circle>
+<circle class="pt big" style="--i:18" cx="217.1" cy="160.6" r="5.5"><title>DeVante Parker (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -0.2, actual -3.9</title></circle>
+<circle class="pt big" style="--i:19" cx="185.5" cy="171.3" r="5.5"><title>Mike Gesicki (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -1.2, actual -6.8</title></circle>
+<circle class="pt big" style="--i:20" cx="179.1" cy="167.6" r="5.5"><title>Myles Gaskin (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -1.5, actual -5.8</title></circle>
+<circle class="pt big" style="--i:21" cx="201.4" cy="178.8" r="5.5"><title>Jaylen Waddle (MIA), Jacoby Brissett to Tua Tagovailoa: predicted -0.7, actual -8.8</title></circle>
+<circle class="pt big" style="--i:22" cx="406.0" cy="61.2" r="5.5"><title>Jamison Crowder (NYJ), Mike White to Zach Wilson: predicted +6.3, actual +22.8</title></circle>
+<text class="note" x="397.0" y="65.2" text-anchor="end">Jamison Crowder</text>
+<circle class="pt big" style="--i:23" cx="227.5" cy="160.4" r="5.5"><title>Tyler Lockett (SEA), Russell Wilson to Geno Smith: predicted +0.2, actual -3.9</title></circle>
+<circle class="pt big" style="--i:24" cx="216.3" cy="165.8" r="5.5"><title>Gerald Everett (SEA), Russell Wilson to Geno Smith: predicted -0.2, actual -5.3</title></circle>
+<circle class="pt big" style="--i:25" cx="218.6" cy="173.5" r="5.5"><title>DK Metcalf (SEA), Russell Wilson to Geno Smith: predicted -0.1, actual -7.4</title></circle>
+<circle class="pt big" style="--i:26" cx="229.2" cy="147.4" r="5.5"><title>Freddie Swain (SEA), Russell Wilson to Geno Smith: predicted +0.3, actual -0.3</title></circle>
+<circle class="pt big" style="--i:27" cx="298.6" cy="110.4" r="5.5"><title>Deebo Samuel (SF), Jimmy Garoppolo to Trey Lance: predicted +2.6, actual +9.6</title></circle>
+</svg>
+
+        <ul class="legend" aria-hidden="true">
+          <li><i class="k-big"></i>50+ routes under both QBs (11 receivers)</li>
+          <li><i class="k-small"></i>Fewer routes (17)</li>
+        </ul>
+        <figcaption>Each point is one receiver. From the new quarterback's release time alone, <a href="projects/pocket-myth/">Pocket Myth</a> predicted how much more or less often he'd be open before the throw. All 28: <b>r = 0.52</b>. The 11 with larger samples: <b>r = 0.93</b>. It gets the direction right but underestimates the size of the change by about 3×.</figcaption>
+      </figure>
     </div>
   </div>
-</nav>
 
-<main id="top">
-  <header class="hero">
+  <section id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="eyebrow reveal"><span class="dot"></span> Open to internships &amp; full-time roles · New York</div>
-      <h1 class="reveal">Hi, I'm Vritika.<br><span class="grad">I turn messy data into tools people use.</span></h1>
-      <p class="tagline reveal">M.S. Computer Science at NYU and former health-tech startup co-founder. I build AI systems, data pipelines, and dashboards, and I care whether they hold up in the real world.</p>
-      <div class="links reveal">
-        <a class="btn primary" href="#projects">See my work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="https://github.com/Vritika0703" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-          GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          LinkedIn</a>
+      <div class="section-head">
+        <h2 id="work-h">Work</h2>
+        <p>Three projects I'd walk you through in an interview, then the rest.</p>
       </div>
 
-      <div class="stats">
-        <div class="stat reveal"><b data-count="500" data-suffix="+">0</b><span>live data streams monitored</span></div>
-        <div class="stat reveal"><b data-count="40" data-suffix="%">0</b><span>faster emergency response</span></div>
-        <div class="stat reveal"><b data-count="10" data-suffix="K+">0</b><span>records cleaned &amp; merged</span></div>
-        <div class="stat reveal"><b data-count="140" data-suffix="+">0</b><span>students supported at NYU</span></div>
-      </div>
+      <ol class="featured">
+        <li>
+          <dl class="meta mono">
+            <dt>Year</dt><dd>2026</dd>
+            <dt>Team</dt><dd>Team project</dd>
+            <dt>Data</dt><dd>NFL tracking, 2021 wk 1–8</dd>
+            <dt>Stack</dt><dd>Python, pandas, Kaplan–Meier</dd>
+          </dl>
+          <div class="body">
+            <h3><a href="projects/pocket-myth/">Pocket Myth</a></h3>
+            <p class="finding">The offensive line made no measurable difference to whether late-developing receivers got open. The quarterback's release time did.</p>
+            <p>Using 2021 player-tracking data, we scored 47 receivers on how much separation they create against man and zone coverage, then combined each receiver's open-time curve with every team's dropback clock. Pittsburgh's 2.4-second median release made it the worst fit for all 47.</p>
+            <ul class="links">
+              <li><a class="primary" href="projects/pocket-myth/">Read the write-up</a></li>
+              <li><a href="https://noobacker.github.io/receiver-fit/">Try the tool</a></li>
+              <li><a href="https://github.com/Vritika0703/Pocket_Myth">Code</a></li>
+            </ul>
+            <img class="shot" src="assets/pocketmyth.jpg?v=2" alt="Pocket Myth tool: pick a receiver and a team to see how often he would be open before that team's quarterback throws" width="1200" height="675" loading="lazy">
+          </div>
+        </li>
+
+        <li>
+          <dl class="meta mono">
+            <dt>Year</dt><dd>2026</dd>
+            <dt>Team</dt><dd>With Sakshi Sawant</dd>
+            <dt>Data</dt><dd>NYC 311, live via Socrata</dd>
+            <dt>Stack</dt><dd>FastAPI, React, Groq, ChromaDB</dd>
+          </dl>
+          <div class="body">
+            <h3><a href="projects/citypulse/">CityPulse</a></h3>
+            <p class="finding">A live map of NYC 311 complaints, with three LLM agents that each read one kind of complaint and report what it says about a borough.</p>
+            <p>One agent reads building and utility complaints, one transit, one sanitation and health. ChromaDB retrieves similar past events so each answer is grounded in what happened before, and a simulator shows how the picture shifts if, say, traffic flow improves.</p>
+            <ul class="links">
+              <li><a class="primary" href="projects/citypulse/">Read the write-up</a></li>
+              <li><a href="https://city-pulse-henna.vercel.app">Live demo</a></li>
+              <li><a href="https://github.com/Vritika0703/City-Pulse">Code</a></li>
+            </ul>
+            <img class="shot" src="assets/citypulse.jpg?v=2" alt="CityPulse dashboard: NYC 311 incident map, intervention simulator and the three agent summaries" width="1200" height="675" loading="lazy">
+          </div>
+        </li>
+
+        <li>
+          <dl class="meta mono">
+            <dt>When</dt><dd>Dec 2023 – Aug 2025</dd>
+            <dt>Role</dt><dd>Co-founder, project lead</dd>
+            <dt>Where</dt><dd>Bengaluru</dd>
+            <dt>Stack</dt><dd>scikit-learn, Lambda, SQS</dd>
+          </dl>
+          <div class="body">
+            <h3><a href="projects/neptune/">Neptune Solutions: clinic risk alerts</a></h3>
+            <p class="finding">Before we automated anything, I sat with a clinic's doctor and clinicians and mapped how they watched their patients.</p>
+            <p>That map became a risk-alert platform watching 500+ live data streams. Our anomaly-detection models caught early risk with 72% accuracy, and the clinic's emergency response got 40% faster.</p>
+            <ul class="links">
+              <li><a class="primary" href="projects/neptune/">Read the write-up</a></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="visually-hidden">Other projects</h3>
+      <ul class="index" aria-label="Other projects">
+        <li>
+          <span class="mono muted">2026</span>
+          <span class="name">Nomz</span>
+          <span class="what">NYC restaurant search on three NYC Open Data feeds (10K+ records), deduplicated and scored. Django and PostgreSQL on AWS.</span>
+          <span><span class="part">Six-person course team.</span> <span class="go"><a href="https://nomz-app-2e9u.onrender.com">Live</a><a href="https://github.com/Vritika0703/nomz-restaurant-app">Code</a></span></span>
+        </li>
+        <li>
+          <span class="mono muted">2026</span>
+          <span class="name">Cine-Nova</span>
+          <span class="what">Movie and TV discovery on the TMDb API. I built the search endpoint: validation, pagination, caching and its tests.</span>
+          <span><span class="part">Team project.</span> <span class="go"><a href="https://cinenova-beta.vercel.app">Live</a><a href="https://github.com/Vritika0703/Cine-Nova">Code</a></span></span>
+        </li>
+        <li>
+          <span class="mono muted">2026</span>
+          <span class="name">ThinklyticsAI</span>
+          <span class="what">Decision assistant. Local TF-IDF classifiers tag each request (85% holdout accuracy) before it reaches Gemini, which falls back Flash, Pro, Lite when rate-limited.</span>
+          <span><span class="part">Solo.</span> <span class="go"><a href="https://github.com/Vritika0703/Thinklytics_AI">Code</a></span></span>
+        </li>
+        <li>
+          <span class="mono muted">2026</span>
+          <span class="name">IngestaBot</span>
+          <span class="what">Chat in, restaurant picks by email out, with no server: Lex, SQS, Lambda, DynamoDB, OpenSearch and SES over 1,000+ Yelp listings.</span>
+          <span><span class="part">Solo.</span> <span class="go"><a href="https://github.com/Vritika0703/IngestaBot">Code</a></span></span>
+        </li>
+        <li>
+          <span class="mono muted">2026</span>
+          <span class="name">Vision Vault</span>
+          <span class="what">Search your photos by what's in them. Rekognition labels in OpenSearch, plain-English queries through Lex, infrastructure in Terraform.</span>
+          <span><span class="part">Solo.</span> <span class="go"><a href="https://github.com/Vritika0703/Vision-Vault">Code</a></span></span>
+        </li>
+      </ul>
     </div>
-  </header>
+  </section>
 
-  <section id="about">
-    <div class="wrap about-grid">
-      <div class="reveal">
-        <h2>About</h2>
-        <p>I like problems where the hard part is understanding how people actually work. As co-founder of Neptune Solutions, I worked with a clinic's doctor and clinicians to map how they monitored patients, then led the redesign into an automated risk-alert platform tracking 500+ live data streams. Emergency response became 40% faster.</p>
-        <p>Today I'm a Course Assistant for NYU's graduate Deep Learning course, and I build projects across data pipelines, dashboards, and LLM agents. The question I keep coming back to: does this still work on real data, and do people actually use it?</p>
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exp-h">Experience</h2>
       </div>
-      <aside class="now reveal">
-        <h3>Right now</h3>
-        <ul>
-          <li>🎓 M.S. Computer Science, NYU (May 2027)</li>
-          <li>🧠 Course Assistant, Deep Learning</li>
-          <li>🛠️ Building with LLM agents, RAG &amp; data tools</li>
-          <li>📍 New York, open to relocation</li>
+      <ol class="jobs">
+        <li>
+          <div>
+            <h3>New York University</h3>
+            <p class="mono muted">Sep 2026 – now</p>
+          </div>
+          <div>
+            <p class="role">Course Assistant, graduate Deep Learning (Prof. Chinmay Hegde)</p>
+            <ul>
+              <li>An image model scored 96% in validation but 82–88% on test data. I traced the gap to distribution shift and fixed it: 92.9% on test.</li>
+              <li>Trained a ~10M-parameter GPT-style transformer from scratch on 25M tokens, and ran Vision Transformer ablations.</li>
+              <li>Grade and give feedback on transformers, tokenization and RL work for 140+ students.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Neptune Solutions</h3>
+            <p class="mono muted">Dec 2023 – Aug 2025</p>
+          </div>
+          <div>
+            <p class="role">Co-founder and project lead, Bengaluru</p>
+            <ul>
+              <li>Mapped a clinic's patient-monitoring workflow with its doctor and clinicians, then led its redesign into an automated risk-alert platform across 500+ live streams.</li>
+              <li>Logistic regression and SVM anomaly detection: 72% early-risk accuracy; emergency response 40% faster.</li>
+              <li>Real-time inference on AWS Lambda and SQS, with Streamlit dashboards for clinical staff. <a href="projects/neptune/">More</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Extion Infotech</h3>
+            <p class="mono muted">Nov 2024 – Mar 2025</p>
+          </div>
+          <div>
+            <p class="role">AI/ML intern, remote</p>
+            <ul>
+              <li>Built ML pipelines on real business data, from cleaning to evaluated models; raised F1 by 12%.</li>
+              <li>Built dashboards so non-technical stakeholders could read the results.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap two">
+      <div class="prose">
+        <h2 id="about-h" class="h2">About</h2>
+        <p>I got into this through a clinic. At Neptune, the work that mattered most was learning how a doctor actually decided a patient needed attention, before any model was involved. The question I've kept since: does this still work on real data, and do people actually use it?</p>
+        <p>Now I'm finishing an M.S. at NYU and helping teach graduate Deep Learning. I'm looking for ML, data or AI engineering work close to the people who use what I build.</p>
+        <ul class="edu">
+          <li><span><b>New York University</b>, M.S. Computer Science</span><span class="mono muted">2025–2027</span></li>
+          <li><span><b>CMR Institute of Technology</b>, B.E. AI and Data Science</span><span class="mono muted">2021–2025</span></li>
+          <li><span>Paper: <a href="https://drive.google.com/file/d/1yaxhjKNgS1l0uJaUrEJ9Gi-zcccaYBpP/view">Multipurpose footwear with light-sensitive LEDs and obstacle detection</a>, AICECS</span><span class="mono muted">2023</span></li>
         </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <h2 class="reveal">Selected projects</h2>
-      <p class="section-sub reveal">Filter by area, and open any card for the full story.</p>
-      <div class="skill-banner" id="skillBanner" role="status"><span id="skillBannerText"></span><button id="skillClear">Show all ×</button></div>
-      <div class="filters reveal" role="group" aria-label="Filter projects">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="ai">AI &amp; Agents</button>
-        <button class="chip" data-filter="data">Data &amp; Dashboards</button>
-        <button class="chip" data-filter="cloud">Cloud &amp; Backend</button>
       </div>
-
-      <div class="projects">
-        <article class="card reveal" data-cat="ai data">
-          <div class="card-img"><img src="assets/citypulse.jpg?v=2" alt="CityPulse live dashboard: NYC 311 incident map, intervention simulator, and AI agent deck" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">AI · Data</div>
-          <h3>CityPulse</h3>
-          <p class="sub">Multi-agent urban intelligence on live NYC 311 data</p>
-          <p>Interactive dashboard with heatmaps and hotspot analysis across all five boroughs. Three AI agents analyze risk in <span class="metric">under a second</span>.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">ChromaDB</span><span class="tag">Groq</span><span class="tag">Plotly</span><span class="tag">Leaflet</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>City data is public but scattered, and it's hard to see where neighborhoods are under stress.</dd>
-            <dt>What I built</dt><dd>Agents for infrastructure risk, transit, and commercial vitality; a ChromaDB RAG layer that grounds answers in past events; an Intervention Simulator for "what if" policy changes.</dd>
-            <dt>Result</dt><dd>Sub-second, borough-level analysis on a live map.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://city-pulse-henna.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Vritika0703/City-Pulse" target="_blank" rel="noopener">Code</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="data cloud">
-          <div class="card-img"><img src="assets/nomz.jpg" alt="Nomz homepage screenshot" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">Data · Backend</div>
-          <h3>Nomz</h3>
-          <p class="sub">NYC restaurant data platform</p>
-          <p>Cleaned and merged <span class="metric">10K+ records</span> from 3 NYC Open Data feeds, with a scoring tool and interactive map.</p>
-          <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Pandas</span><span class="tag">Leaflet</span><span class="tag">AWS</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>Inspection, dining, and directory data live in separate feeds with duplicates and inconsistent schemas.</dd>
-            <dt>What I built</dt><dd>ETL pipelines with deduplication and schema normalization; a composite score weighing inspection grades, reviews, price, and status. Built as a team project.</dd>
-            <dt>Result</dt><dd>Sub-second search over indexed PostgreSQL, deployed on AWS Elastic Beanstalk.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://nomz-app-2e9u.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Vritika0703/nomz-restaurant-app" target="_blank" rel="noopener">Code</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="cloud">
-          <div class="card-img"><img src="assets/cinenova.jpg" alt="Cine-Nova live site: movie discovery home page with a featured film in the spotlight" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">Backend · APIs</div>
-          <h3>Cine-Nova</h3>
-          <p class="sub">Movie and TV discovery app on the TMDb API</p>
-          <p>Team web app for searching, filtering, and saving movies and shows. I built the <span class="metric">/api/search</span> endpoint.</p>
-          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">TMDb API</span><span class="tag">Firebase</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>The frontend needs clean, validated movie data without exposing the TMDb key to the browser.</dd>
-            <dt>What I built</dt><dd>The Express search endpoint: input validation for query, page, and year; pagination; cached TMDb calls through the team's client; poster CDN URLs; a demo-data fallback for local runs; and its tests. Built as a team project.</dd>
-            <dt>Result</dt><dd>Search powers the live app alongside teammates' discover, accounts, and reviews features.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://cinenova-beta.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Vritika0703/Cine-Nova" target="_blank" rel="noopener">Code</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="data">
-          <div class="card-img"><img src="assets/pocketmyth.jpg?v=2" alt="Pocket Myth live site: pick a receiver and a team to see how often he would be open in time" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">Data analysis</div>
-          <h3>Pocket Myth</h3>
-          <p class="sub">NFL receiver fit from player-tracking data</p>
-          <p>A decision tool for scouts and GMs, validated on 7 real mid-season QB changes (<span class="metric">r = 0.52</span>).</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Survival analysis</span><span class="tag">Matplotlib</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>Is a receiver good at getting open, and would he fit a given team's quarterback?</dd>
-            <dt>What I built</dt><dd>Coverage-adjusted separation scores for 47 receivers and open-time curves matched against each team's dropback clock.</dd>
-            <dt>Result</dt><dd>Predictions tracked real outcomes (r = 0.93 with larger samples), and the data showed QB release time, not the offensive line, drives fit.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://noobacker.github.io/receiver-fit/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Vritika0703/Pocket_Myth" target="_blank" rel="noopener">Code</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="ai">
-          <div class="card-img"><img src="assets/thinklytics.jpg" alt="ThinklyticsAI cover" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">AI · LLMs</div>
-          <h3>ThinklyticsAI</h3>
-          <p class="sub">Reliable LLM decision assistant</p>
-          <p>Breaks decisions into practical, optimistic, and worst-case views, with <span class="metric">85%</span> holdout accuracy on request tagging.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">Gemini</span><span class="tag">Pydantic</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>LLM apps break under rate limits and return messy, unpredictable output.</dd>
-            <dt>What I built</dt><dd>Local TF-IDF classifiers that pre-tag each request, a self-healing model fallback (Flash → Pro → Lite), and Pydantic schema guardrails.</dd>
-            <dt>Result</dt><dd>Structured, dependable output even when the API is throttled.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://github.com/Vritika0703/Thinklytics_AI" target="_blank" rel="noopener">Code ↗</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="cloud data">
-          <div class="card-img"><img src="assets/ingestabot.jpg" alt="IngestaBot AWS architecture diagram" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">Cloud · Automation</div>
-          <h3>IngestaBot</h3>
-          <p class="sub">Serverless restaurant recommendation pipeline</p>
-          <p>A Python scraper loads <span class="metric">1,000+ restaurants</span> from the Yelp API; a chatbot and queued workers email recommendations.</p>
-          <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">Lex</span><span class="tag">SQS</span><span class="tag">DynamoDB</span><span class="tag">OpenSearch</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>Turn a chat request into a personalized recommendation without a server to manage.</dd>
-            <dt>What I built</dt><dd>Lex intake, SQS-queued Lambda workers, DynamoDB + OpenSearch search, SES email delivery, and dead-letter queues for retries.</dd>
-            <dt>Result</dt><dd>A fully decoupled, event-driven workflow on AWS.</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://github.com/Vritika0703/IngestaBot" target="_blank" rel="noopener">Code ↗</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
-
-        <article class="card reveal" data-cat="cloud ai">
-          <div class="card-img"><img src="assets/visionvault.jpg" alt="Vision Vault cover" loading="lazy" width="1200" height="675"></div>
-          <div class="kicker">Cloud · AI</div>
-          <h3>Vision Vault</h3>
-          <p class="sub">AI photo search on AWS</p>
-          <p>Photos are labeled automatically with Rekognition and searchable in plain English through Lex.</p>
-          <div class="tags"><span class="tag">AWS</span><span class="tag">Rekognition</span><span class="tag">OpenSearch</span><span class="tag">Terraform</span><span class="tag">React</span></div>
-          <div class="details"><div><dl>
-            <dt>Problem</dt><dd>Finding a photo means remembering where you saved it, not what's in it.</dd>
-            <dt>What I built</dt><dd>Serverless indexing with Rekognition labels in OpenSearch, natural-language search via Lex, and all infrastructure in Terraform.</dd>
-            <dt>Result</dt><dd>Search photos by what's in them, like "dogs on the beach".</dd>
-          </dl></div></div>
-          <div class="card-actions"><a href="https://github.com/Vritika0703/Vision-Vault" target="_blank" rel="noopener">Code ↗</a>
-            <button class="more" aria-expanded="false">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button></div>
-        </article>
+      <div>
+        <h3 class="h3">What I work with</h3>
+        <dl class="skills">
+          <dt>Every day</dt><dd>Python, SQL, pandas, NumPy, Git</dd>
+          <dt>Machine learning</dt><dd>PyTorch (trained a transformer from scratch), scikit-learn, survival analysis, NLP</dd>
+          <dt>LLM systems</dt><dd>RAG with ChromaDB, agents on Groq and Gemini, Pydantic-validated output, MCP</dd>
+          <dt>Backend</dt><dd>FastAPI, Django, Express, PostgreSQL, DynamoDB, MongoDB</dd>
+          <dt>Cloud</dt><dd>AWS Lambda, SQS, S3, API Gateway, Lex, Rekognition, OpenSearch, Elastic Beanstalk; Terraform, Docker</dd>
+          <dt>Charts and maps</dt><dd>Plotly, Matplotlib, Leaflet, Streamlit</dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section id="experience">
+  <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <h2 class="reveal">Experience</h2>
-      <p class="section-sub reveal">Where I've built things with real users.</p>
-      <div class="timeline">
-        <div class="job reveal">
-          <div class="job-head"><h3>New York University</h3><span class="date">Sep 2026 – Present</span></div>
-          <p class="role">Course Assistant, Deep Learning (Prof. Chinmay Hegde)</p>
-          <ul>
-            <li>Trained a ~10M-parameter GPT-style transformer from scratch on 25M tokens and ran Vision Transformer ablations.</li>
-            <li>Diagnosed why an image model scored 96% in validation but 82–88% on test data, traced it to distribution shift, and fixed it (92.9% test accuracy).</li>
-            <li>Evaluate work on transformers, tokenization, and RL for 140+ students.</li>
-          </ul>
-        </div>
-        <div class="job reveal">
-          <div class="job-head"><h3>Neptune Solutions</h3><span class="date">Dec 2023 – Aug 2025</span></div>
-          <p class="role">Co-Founder &amp; Project Lead · Bengaluru</p>
-          <ul>
-            <li>Worked with a clinic's doctor and clinicians to map their patient-monitoring workflow, then led its redesign into an automated risk-alert platform tracking 500+ live streams.</li>
-            <li>Anomaly-detection models reached 72% early-risk accuracy; emergency response became 40% faster.</li>
-            <li>Deployed real-time inference on AWS Lambda + SQS with dashboards for clinical staff.</li>
-          </ul>
-        </div>
-        <div class="job reveal">
-          <div class="job-head"><h3>Extion Infotech</h3><span class="date">Nov 2024 – Mar 2025</span></div>
-          <p class="role">AI/ML Intern · Remote</p>
-          <ul>
-            <li>Built end-to-end ML pipelines on real business data, from cleaning to evaluated models.</li>
-            <li>Improved F1-score by 12% and built dashboards for non-technical stakeholders.</li>
+      <div class="section-head">
+        <h2 id="contact-h">Contact</h2>
+        <div>
+          <p class="big">Email is fastest: <a href="mailto:vs3518@nyu.edu">vs3518@nyu.edu</a></p>
+          <ul class="links">
+            <li><a href="Vritika_Srivastava_Resume.pdf">Resume (PDF, 1 page)</a></li>
+            <li><a href="https://github.com/Vritika0703">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/">LinkedIn</a></li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <h2 class="reveal">Skills</h2>
-      <p class="section-sub reveal">Tools I use to build, ship, and analyze. Click a skill marked ↗ to see where I used it.</p>
-      <div class="skill-groups">
-        <div class="skill-group reveal"><h3>Languages</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">Java</span></div></div>
-        <div class="skill-group reveal"><h3>AI &amp; LLMs</h3><div class="pills"><span class="pill">Multi-agent systems</span><span class="pill">RAG</span><span class="pill">ChromaDB</span><span class="pill">Prompt engineering</span><span class="pill">LLM evaluation</span><span class="pill">Guardrails</span><span class="pill">MCP</span></div></div>
-        <div class="skill-group reveal"><h3>Machine learning</h3><div class="pills"><span class="pill">PyTorch</span><span class="pill">scikit-learn</span><span class="pill">Transformers</span><span class="pill">NLP</span><span class="pill">Pandas</span><span class="pill">NumPy</span></div></div>
-        <div class="skill-group reveal"><h3>Data &amp; visualization</h3><div class="pills"><span class="pill">Excel</span><span class="pill">Google Sheets</span><span class="pill">ETL pipelines</span><span class="pill">Streamlit</span><span class="pill">Plotly</span><span class="pill">Matplotlib</span><span class="pill">Leaflet</span></div></div>
-        <div class="skill-group reveal"><h3>Backend &amp; databases</h3><div class="pills"><span class="pill">FastAPI</span><span class="pill">Django</span><span class="pill">React</span><span class="pill">REST APIs</span><span class="pill">Pydantic</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">DynamoDB</span></div></div>
-        <div class="skill-group reveal"><h3>Cloud &amp; DevOps</h3><div class="pills"><span class="pill">AWS Lambda</span><span class="pill">S3</span><span class="pill">SQS</span><span class="pill">API Gateway</span><span class="pill">Lex</span><span class="pill">Rekognition</span><span class="pill">OpenSearch</span><span class="pill">Elastic Beanstalk</span><span class="pill">Terraform</span><span class="pill">Docker</span><span class="pill">CI/CD</span><span class="pill">Git</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="reveal">Education &amp; research</h2>
-      <p class="section-sub reveal">&nbsp;</p>
-      <div class="edu">
-        <div class="reveal"><span><strong>New York University</strong> · M.S., Computer Science</span><span class="muted">2025 – 2027</span></div>
-        <div class="reveal"><span><strong>CMR Institute of Technology</strong> · B.E., Artificial Intelligence &amp; Data Science</span><span class="muted">2021 – 2025</span></div>
-        <div class="reveal"><span>📄 <a href="https://drive.google.com/file/d/1yaxhjKNgS1l0uJaUrEJ9Gi-zcccaYBpP/view?pli=1" target="_blank" rel="noopener">Multipurpose Footwear with Light-Sensitive LEDs and Obstacle Detection System</a> · AICECS</span><span class="muted">2023</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap reveal">
-      <h2>Let's build something useful.</h2>
-      <p class="muted">I'm open to internships and full-time roles in AI engineering and data. The fastest way to reach me is email.</p>
-      <div class="links">
-        <button class="btn primary" id="copyEmail">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <span id="emailText">vs3518@nyu.edu</span></button>
-        <a class="btn" href="https://github.com/Vritika0703" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/vritika-srivastava-05a64924a/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <span class="copy-note" id="copyNote">Email copied to clipboard ✓</span>
     </div>
   </section>
 </main>
 
-<footer>© <span id="year"></span> Vritika Srivastava · Built by hand, hosted on GitHub Pages</footer>
-
-<script>
-(function () {
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // theme toggle
-  var icon = document.getElementById('themeIcon');
-  var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-  var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-  function isDark() {
-    var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paintIcon() { icon.innerHTML = isDark() ? sun : moon; }
-  paintIcon();
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    paintIcon();
-  });
-
-  // reveal on scroll + counters
-  function count(el) {
-    var end = +el.dataset.count, suffix = el.dataset.suffix || '';
-    if (reduce) { el.textContent = end + suffix; return; }
-    var start = null, dur = 1400;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(end * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        var c = e.target.querySelector('[data-count]');
-        if (c && !c.dataset.done) { c.dataset.done = 1; count(c); }
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
-    document.querySelectorAll('[data-count]').forEach(count);
-  }
-
-  // scroll progress + active nav
-  var bar = document.getElementById('progress');
-  var navLinks = document.querySelectorAll('nav ul a');
-  var sections = Array.prototype.map.call(navLinks, function (a) { return document.querySelector(a.getAttribute('href')); });
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
-    var current = -1;
-    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 140) current = i; });
-    navLinks.forEach(function (a, i) { a.classList.toggle('active', i === current); });
-  }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // project filters
-  var chips = document.querySelectorAll('.chip');
-  var cards = document.querySelectorAll('.card');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
-      var f = chip.dataset.filter;
-      cards.forEach(function (card) {
-        var show = f === 'all' || card.dataset.cat.split(' ').indexOf(f) > -1;
-        card.classList.toggle('hide', !show);
-      });
-    });
-  });
-
-  // expandable cards
-  document.querySelectorAll('.more').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var card = btn.closest('.card');
-      var open = card.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
-      btn.firstChild.textContent = open ? 'Less ' : 'Details ';
-    });
-  });
-
-  // spotlight glow following cursor
-  cards.forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  // copy email
-  var note = document.getElementById('copyNote');
-  document.getElementById('copyEmail').addEventListener('click', function () {
-    var email = 'vs3518@nyu.edu';
-    function done() { note.classList.add('show'); setTimeout(function () { note.classList.remove('show'); }, 2200); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(done, function () { location.href = 'mailto:' + email; });
-    } else { location.href = 'mailto:' + email; }
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-})();
-</script>
-
-<div class="cmdk-backdrop" id="cmdk" aria-hidden="true">
-  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Quick search">
-    <div class="cmdk-input">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="cmdkInput" type="text" placeholder="Search projects, jump to a section, get my resume…" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
-      <kbd>esc</kbd>
-    </div>
-    <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
-    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+<footer>
+  <div class="wrap">
+    <span>Vritika Srivastava. Written and built by hand, hosted on GitHub Pages.</span>
+    <span>Updated December 2026</span>
   </div>
-</div>
-<script>
-(function () {
-  var email = 'vs3518@nyu.edu';
-  function go(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  function openProject(name) {
-    var all = document.querySelector('.chip[data-filter="all"]'); if (all) all.click();
-    var card = Array.prototype.find.call(document.querySelectorAll('.card'), function (c) { return c.querySelector('h3').textContent.trim() === name; });
-    if (!card) return;
-    card.classList.add('in');
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (!card.classList.contains('open')) { var m = card.querySelector('.more'); if (m) m.click(); }
-    card.style.boxShadow = '0 0 0 2px var(--accent)'; setTimeout(function () { card.style.boxShadow = ''; }, 1600);
-  }
-  function open(url) { window.open(url, '_blank', 'noopener'); }
-  var items = [
-    { g: 'Quick actions', ico: '📄', t: 'Download resume', k: 'cv pdf', run: function () { open('Vritika_Srivastava_Resume.pdf'); } },
-    { g: 'Quick actions', ico: '✉️', t: 'Copy my email', hint: email, k: 'contact mail', run: function () { if (navigator.clipboard) navigator.clipboard.writeText(email); else location.href = 'mailto:' + email; } },
-    { g: 'Quick actions', ico: '🐙', t: 'Open GitHub', k: 'code repos', run: function () { open('https://github.com/Vritika0703'); } },
-    { g: 'Quick actions', ico: '💼', t: 'Open LinkedIn', k: 'profile', run: function () { open('https://www.linkedin.com/in/vritika-srivastava-05a64924a/'); } },
-    { g: 'Quick actions', ico: '🌓', t: 'Toggle light / dark mode', k: 'theme', run: function () { document.getElementById('themeBtn').click(); } },
-    { g: 'Projects', ico: '🌆', t: 'CityPulse', hint: 'AI agents · NYC 311', k: 'rag agents map dashboard', run: function () { openProject('CityPulse'); } },
-    { g: 'Projects', ico: '🍜', t: 'Nomz', hint: 'Restaurant data platform', k: 'etl django postgres food', run: function () { openProject('Nomz'); } },
-    { g: 'Projects', ico: '🎬', t: 'Cine-Nova', hint: 'Movie discovery API', k: 'express node tmdb movies search', run: function () { openProject('Cine-Nova'); } },
-    { g: 'Projects', ico: '🏈', t: 'Pocket Myth', hint: 'NFL tracking data', k: 'football sports analysis', run: function () { openProject('Pocket Myth'); } },
-    { g: 'Projects', ico: '🧠', t: 'ThinklyticsAI', hint: 'Reliable LLM assistant', k: 'llm gemini guardrails', run: function () { openProject('ThinklyticsAI'); } },
-    { g: 'Projects', ico: '🤖', t: 'IngestaBot', hint: 'Serverless AWS pipeline', k: 'aws chatbot lex yelp', run: function () { openProject('IngestaBot'); } },
-    { g: 'Projects', ico: '📸', t: 'Vision Vault', hint: 'AI photo search', k: 'aws rekognition terraform', run: function () { openProject('Vision Vault'); } },
-    { g: 'Live demos', ico: '↗', t: 'CityPulse live demo', k: 'demo', run: function () { open('https://city-pulse-henna.vercel.app'); } },
-    { g: 'Live demos', ico: '↗', t: 'Nomz live demo', k: 'demo', run: function () { open('https://nomz-app-2e9u.onrender.com'); } },
-    { g: 'Live demos', ico: '↗', t: 'Cine-Nova live demo', k: 'demo', run: function () { open('https://cinenova-beta.vercel.app'); } },
-    { g: 'Live demos', ico: '↗', t: 'Pocket Myth live demo', k: 'demo', run: function () { open('https://noobacker.github.io/receiver-fit/'); } },
-    { g: 'Jump to', ico: '#', t: 'About', run: function () { go('#about'); } },
-    { g: 'Jump to', ico: '#', t: 'Experience', k: 'work jobs nyu neptune', run: function () { go('#experience'); } },
-    { g: 'Jump to', ico: '#', t: 'Skills', k: 'tools stack', run: function () { go('#skills'); } },
-    { g: 'Jump to', ico: '#', t: 'Contact', run: function () { go('#contact'); } }
-  ];
-  var root = document.getElementById('cmdk'), input = document.getElementById('cmdkInput'), list = document.getElementById('cmdkList');
-  var shown = [], active = 0, lastFocus = null;
-  if (!/Mac|iPhone|iPad/.test(navigator.platform || '')) document.getElementById('cmdkKey').textContent = 'Ctrl K';
-  function render() {
-    var q = input.value.trim().toLowerCase();
-    shown = items.filter(function (it) { return !q || (it.t + ' ' + (it.hint || '') + ' ' + (it.k || '') + ' ' + it.g).toLowerCase().indexOf(q) > -1; });
-    if (active >= shown.length) active = 0;
-    if (!shown.length) { list.innerHTML = '<li class="cmdk-empty">No results for “' + input.value.replace(/[<>&]/g, '') + '”</li>'; return; }
-    var html = '', g = '';
-    shown.forEach(function (it, i) {
-      if (it.g !== g) { g = it.g; html += '<li class="cmdk-group" role="presentation">' + g + '</li>'; }
-      html += '<li class="cmdk-item' + (i === active ? ' active' : '') + '" role="option" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="ico">' + it.ico + '</span><span>' + it.t + '</span>' + (it.hint ? '<span class="hint">' + it.hint + '</span>' : '') + '</li>';
-    });
-    list.innerHTML = html;
-    var a = list.querySelector('.cmdk-item.active'); if (a) a.scrollIntoView({ block: 'nearest' });
-  }
-  function openPalette() { lastFocus = document.activeElement; root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); input.value = ''; active = 0; render(); setTimeout(function () { input.focus(); }, 10); }
-  function closePalette() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  function runActive() { var it = shown[active]; if (!it) return; closePalette(); setTimeout(it.run, 60); }
-  document.getElementById('cmdkBtn').addEventListener('click', openPalette);
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); root.classList.contains('open') ? closePalette() : openPalette(); return; }
-    if (!root.classList.contains('open')) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openPalette(); } return; }
-    if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % shown.length; render(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + shown.length) % shown.length; render(); }
-    else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
-  });
-  input.addEventListener('input', function () { active = 0; render(); });
-  list.addEventListener('mousemove', function (e) { var li = e.target.closest('.cmdk-item'); if (li && +li.dataset.i !== active) { active = +li.dataset.i; render(); } });
-  list.addEventListener('click', function (e) { var li = e.target.closest('.cmdk-item'); if (li) { active = +li.dataset.i; runActive(); } });
-  root.addEventListener('click', function (e) { if (e.target === root) closePalette(); });
-})();
-</script>
-
-<script>
-(function () {
-  // skill -> where it's proven: project card titles or experience entries (by h3 text)
-  var proof = {
-    'Python': ['CityPulse','Nomz','Pocket Myth','ThinklyticsAI','IngestaBot','Vision Vault'],
-    'SQL': ['Nomz'], 'JavaScript': ['CityPulse','Cine-Nova','IngestaBot','Vision Vault'],
-    'Multi-agent systems': ['CityPulse'], 'RAG': ['CityPulse'], 'ChromaDB': ['CityPulse'],
-    'Prompt engineering': ['CityPulse','ThinklyticsAI'], 'Guardrails': ['ThinklyticsAI'],
-    'PyTorch': ['job:New York University'], 'Transformers': ['job:New York University'],
-    'scikit-learn': ['CityPulse','ThinklyticsAI','job:Neptune Solutions','job:Extion Infotech'],
-    'NLP': ['ThinklyticsAI','IngestaBot','Vision Vault'],
-    'Pandas': ['CityPulse','Nomz','Pocket Myth'], 'NumPy': ['Pocket Myth','job:Neptune Solutions'],
-    'ETL pipelines': ['Nomz','IngestaBot'],
-    'Streamlit': ['job:Neptune Solutions','job:Extion Infotech'],
-    'Plotly': ['CityPulse'], 'Matplotlib': ['Pocket Myth'], 'Leaflet': ['CityPulse','Nomz'],
-    'FastAPI': ['CityPulse','ThinklyticsAI'], 'Django': ['Nomz'], 'React': ['CityPulse','Vision Vault'],
-    'REST APIs': ['CityPulse','Nomz','Cine-Nova','IngestaBot','Vision Vault'], 'Pydantic': ['ThinklyticsAI'],
-    'PostgreSQL': ['Nomz'], 'DynamoDB': ['IngestaBot'],
-    'AWS Lambda': ['IngestaBot','Vision Vault','job:Neptune Solutions'], 'S3': ['Nomz','IngestaBot','Vision Vault'],
-    'SQS': ['IngestaBot','job:Neptune Solutions'], 'API Gateway': ['IngestaBot','Vision Vault'],
-    'Lex': ['IngestaBot','Vision Vault'], 'Rekognition': ['Vision Vault'], 'OpenSearch': ['IngestaBot','Vision Vault'],
-    'Elastic Beanstalk': ['Nomz'], 'Terraform': ['Vision Vault'], 'CI/CD': ['Nomz']
-  };
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var jobs = Array.prototype.slice.call(document.querySelectorAll('.job'));
-  var banner = document.getElementById('skillBanner'), bannerText = document.getElementById('skillBannerText');
-  function title(el) { return el.querySelector('h3').textContent.trim(); }
-  function clear() {
-    cards.concat(jobs).forEach(function (el) { el.classList.remove('dim', 'match'); });
-    document.querySelectorAll('.pill.on').forEach(function (p) { p.classList.remove('on'); });
-    banner.classList.remove('show');
-  }
-  function show(skill, pill) {
-    clear();
-    var list = proof[skill], projs = list.filter(function (x) { return x.indexOf('job:') !== 0; }),
-        js = list.filter(function (x) { return x.indexOf('job:') === 0; }).map(function (x) { return x.slice(4); });
-    pill.classList.add('on');
-    var all = document.querySelector('.chip[data-filter="all"]'); if (all) all.click();
-    if (projs.length) {
-      cards.forEach(function (c) { var m = projs.indexOf(title(c)) > -1; c.classList.add(m ? 'match' : 'dim'); c.classList.add('in'); });
-      var extra = js.length ? ' (also in my work at ' + js.join(', ') + ')' : '';
-      bannerText.innerHTML = '<b>' + skill + '</b> is used in ' + projs.length + ' project' + (projs.length > 1 ? 's' : '') + extra + '.';
-      banner.classList.add('show');
-      document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      jobs.forEach(function (j) { var m = js.indexOf(title(j)) > -1; j.classList.add(m ? 'match' : 'dim'); j.classList.add('in'); });
-      document.getElementById('experience').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { jobs.forEach(function (j) { j.classList.remove('dim', 'match'); }); pill.classList.remove('on'); }, 3500);
-    }
-  }
-  document.querySelectorAll('.pill').forEach(function (pill) {
-    var skill = pill.textContent.trim();
-    if (!proof[skill]) return;
-    pill.classList.add('linked');
-    pill.setAttribute('role', 'button'); pill.setAttribute('tabindex', '0');
-    pill.setAttribute('title', 'See where I used ' + skill);
-    pill.addEventListener('click', function () { show(skill, pill); });
-    pill.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(skill, pill); } });
-  });
-  document.getElementById('skillClear').addEventListener('click', clear);
-  document.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function (e) { if (e.isTrusted) clear(); }); });
-})();
-</script>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
