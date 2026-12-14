@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://vritika0703.github.io/sitemap.xml
